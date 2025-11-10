@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Área do Aluno - Quantum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+      <li><a href="{{ url_for('logout') }}">Sair</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Bem-vindo(a), {{ nome }}</h1>
+      <p>Aqui estão suas informações acadêmicas e calendário.</p>
+    </div>
+  </header>
+
+  <section class="panel-section">
+    <div class="panel-card">
+      <h2>Dados da matrícula</h2>
+      <p><strong>RA:</strong> {{ ra }}</p>
+      <p><strong>Curso:</strong> {{ turma['nome'] if turma else '—' }}</p>
+      <p><strong>Turma:</strong> {{ turma_codigo if turma_codigo else '—' }}</p>
+    </div>
+
+    <div class="panel-card">
+      <h2>Notas</h2>
+      {% if notas %}
+        <table class="tabela">
+          <tr><th>Disciplina</th><th>Notas</th><th>Média</th></tr>
+          {% for materia, lista in notas.items() %}
+            <tr>
+              <td>{{ materia }}</td>
+              <td>{{ lista if lista else '—' }}</td>
+              <td>
+                {% if lista %}
+                  {{ ('%.2f' % ( (lista|sum) / (lista|length) )) }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p>Nenhuma nota registrada.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel-card">
+      <h2>Calendário Acadêmico</h2>
+      <ul>
+        {% for item in calendario %}
+          <li>{{ item['data'] }} — {{ item['conteudo'] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>

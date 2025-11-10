@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IA Quantum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Assistente IA Quantum</h1>
+      <p>Pergunte algo sobre cursos, rematrícula, mensalidade ou campus.</p>
+    </div>
+  </header>
+
+  <section class="sobre">
+    <form method="POST" class="formulario">
+      <input name="question" type="text" placeholder="Escreva sua pergunta..." required style="min-width:520px;">
+      <button type="submit">Perguntar</button>
+    </form>
+
+    {% if answer %}
+      <div class="panel-card" style="max-width:1100px;margin:18px auto;">
+        <h3>Resposta:</h3>
+        <p>{{ answer }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IA Quantum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Assistente IA Quantum</h1>
+      <p>Pergunte algo sobre cursos, rematrícula, mensalidade ou campus.</p>
+    </div>
+  </header>
+
+  <section class="sobre">
+    <form method="POST" class="formulario">
+      <input name="question" type="text" placeholder="Escreva sua pergunta..." required style="min-width:520px;">
+      <button type="submit">Perguntar</button>
+    </form>
+
+    {% if answer %}
+      <div class="panel-card" style="max-width:1100px;margin:18px auto;">
+        <h3>Resposta:</h3>
+        <p>{{ answer }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>

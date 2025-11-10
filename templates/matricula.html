@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matrícula - Quantum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+      <li><a href="{{ url_for('login') }}">Entrar</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Formulário de Matrícula</h1>
+      <p>Preencha os dados abaixo para registrar sua matrícula (gera RA temporário).</p>
+    </div>
+  </header>
+
+  <section class="sobre">
+    <div class="flash-area">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <form method="POST" class="formulario" autocomplete="off">
+      <input name="name" type="text" placeholder="Nome Completo" required class="full">
+      <input name="email" type="email" placeholder="E-mail" required>
+      <input name="phone" type="tel" placeholder="Celular" required>
+      <input name="birth" type="date" placeholder="Data de nascimento" required>
+      <input name="cpf" type="text" placeholder="CPF" required>
+      <input name="cep" type="text" placeholder="CEP" required>
+      <input name="address" type="text" placeholder="Endereço completo" required class="full">
+
+      <select name="course" required>
+        <option value="">Selecione o curso</option>
+        {% for curso in cursos %}
+          <option value="{{ curso }}">{{ curso }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="schedule" required>
+        <option value="">Selecione o horário</option>
+        <option value="Matutino">Matutino</option>
+        <option value="Noturno">Noturno</option>
+        <option value="EAD">EAD</option>
+      </select>
+
+      <button type="submit">Enviar Matrícula</button>
+    </form>
+
+    <p style="max-width:1100px;margin:20px auto;color:#9fbfdc;text-align:center;">
+      Observação: sistema em memória — quando o servidor for parado os dados são descartados.
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>

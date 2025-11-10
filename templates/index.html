@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quantum - Centro de Inovação e Tecnologia</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="{{ url_for('matricula') }}">Matrícula</a></li>
+      <li><a href="{{ url_for('login') }}">Entrar</a></li>
+      <li><a href="{{ url_for('assistente_ia') }}">IA Quantum</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Formando profissionais para o futuro digital</h1>
+      <p>Na Quantum combinamos tecnologia, prática e inovação para preparar você ao mercado.</p>
+      <div class="hero-buttons">
+        <a class="btn-primary" href="{{ url_for('matricula') }}">Matricule-se</a>
+        <a class="btn-secondary" href="#cursos">Ver Cursos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="cursos" class="cursos">
+      <h2>Nossos Cursos</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Análise e Desenvolvimento de Sistemas</h3>
+          <p>Crie sistemas completos com boas práticas de engenharia de software.</p>
+        </div>
+        <div class="card">
+          <h3>Ciência de Dados</h3>
+          <p>Aprenda a transformar dados em insights com Python e ferramentas estatísticas.</p>
+        </div>
+        <div class="card">
+          <h3>Engenharia de Software</h3>
+          <p>Metodologias, arquitetura e processos para grandes projetos de software.</p>
+        </div>
+        <div class="card">
+          <h3>Gestão de TI</h3>
+          <p>Planejamento e liderança de equipes e projetos de tecnologia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ia">
+      <h2>💬 Assistente IA Quantum</h2>
+      <p>Tire dúvidas rápidas sobre cursos, mensalidades e prazos.</p>
+      <a class="btn-primary" href="{{ url_for('assistente_ia') }}">Falar com a IA</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Quantum</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Quantum</div>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Início</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Acessar o sistema</h1>
+      <p>Insira RA e senha. Escolha corretamente o tipo (Aluno / Professor / Funcionário).</p>
+    </div>
+  </header>
+
+  <section class="sobre">
+    <div class="flash-area">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <form method="POST" class="formulario" autocomplete="off">
+      <input name="ra" type="text" placeholder="RA (ex: A1234 / P001)" required>
+      <input name="senha" type="password" placeholder="Senha" required>
+      <select name="tipo" required>
+        <option value="">Selecione o tipo</option>
+        <option value="Aluno">Aluno</option>
+        <option value="Professor">Professor</option>
+        <option value="Funcionário">Funcionário</option>
+      </select>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p style="max-width:1100px;margin:18px auto;color:#9fbfdc;text-align:center;">
+      Se você acabou de se matricular, utilize o RA gerado na confirmação (senha padrão 1234).
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Quantum - Centro de Inovação e Tecnologia</p>
+  </footer>
+</body>
+</html>
